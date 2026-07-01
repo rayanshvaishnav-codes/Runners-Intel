@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RUNNERS INTEL — Fortnite Battle Royale Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0d14;
+    --panel:#12161f;
+    --panel-2:#171c28;
+    --line:#242c3d;
+    --text:#e7e9f2;
+    --text-dim:#8891a7;
+    --accent:#8b5cf6;
+    --accent-2:#4fd1e8;
+    --rare-common:#9aa1b0;
+    --rare-uncommon:#4fe87a;
+    --rare-rare:#4fa8e8;
+    --rare-epic:#a64fe8;
+    --rare-legendary:#e8834f;
+    --rare-mythic:#f2d230;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(139,92,246,0.16), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 90% 10%, rgba(79,209,232,0.10), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+  }
+  h1,h2,h3,h4,.display{font-family:'Rajdhani',sans-serif; text-transform:uppercase; letter-spacing:0.02em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;}
+  img,svg{display:block;}
+
+  /* ===== NAV ===== */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(10,13,20,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1200px; margin:0 auto; padding:14px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mark{
+    width:34px; height:34px; border-radius:6px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Rajdhani',sans-serif; font-weight:700; color:#0a0d14; font-size:18px;
+  }
+  .brand-text{font-family:'Rajdhani',sans-serif; font-weight:700; font-size:19px; letter-spacing:0.06em;}
+  .brand-text span{color:var(--accent-2);}
+  nav{display:flex; gap:4px;}
+  nav a{
+    font-family:'Rajdhani',sans-serif; font-weight:600; font-size:15px; letter-spacing:0.06em;
+    text-transform:uppercase; text-decoration:none; color:var(--text-dim);
+    padding:8px 14px; border-radius:6px; transition:all .15s;
+  }
+  nav a:hover{color:var(--text); background:var(--panel-2);}
+  .season-chip{
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent-2);
+    border:1px solid rgba(79,209,232,0.35); padding:4px 10px; border-radius:20px;
+    white-space:nowrap;
+  }
+  .nav-toggle{display:none; background:none; border:1px solid var(--line); color:var(--text); padding:8px 12px; border-radius:6px; font-size:20px; cursor:pointer;}
+
+  /* ===== HERO ===== */
+  .hero{max-width:1200px; margin:0 auto; padding:64px 24px 40px;}
+  .hero-eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--accent-2);
+    display:flex; align-items:center; gap:10px; margin-bottom:18px;
+  }
+  .hero-eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--accent-2); box-shadow:0 0 10px var(--accent-2); animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.3;}}
+  .hero h1{
+    font-size:clamp(42px,7vw,84px); font-weight:700; line-height:0.95;
+    background:linear-gradient(180deg,#fff, #b9b3ff 80%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin-bottom:8px;
+  }
+  .hero-sub{color:var(--text-dim); font-size:17px; max-width:640px; margin-bottom:28px;}
+  .hero-sub strong{color:var(--text); font-weight:600;}
+  .hero-stats{display:flex; gap:0; flex-wrap:wrap; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .hero-stat{padding:18px 28px 18px 0; margin-right:28px; border-right:1px solid var(--line); flex:1; min-width:140px;}
+  .hero-stat:last-child{border-right:none;}
+  .hero-stat .num{font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:700; color:var(--accent-2);}
+  .hero-stat .lbl{font-size:12px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.06em; margin-top:4px;}
+
+  /* ===== SECTION SHELL ===== */
+  section.block{max-width:1200px; margin:0 auto; padding:64px 24px;}
+  .section-head{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:8px; flex-wrap:wrap;}
+  .section-tag{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--accent); letter-spacing:0.08em;}
+  .section-head h2{font-size:clamp(28px,4vw,42px); font-weight:700;}
+  .section-desc{color:var(--text-dim); max-width:620px; margin:14px 0 36px; font-size:15px;}
+
+  /* filter pills */
+  .pillbar{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:28px;}
+  .pill{
+    font-family:'Rajdhani',sans-serif; font-weight:600; font-size:14px; letter-spacing:0.03em;
+    padding:7px 16px; border-radius:20px; border:1px solid var(--line); background:var(--panel);
+    color:var(--text-dim); cursor:pointer; text-transform:uppercase; transition:all .15s;
+  }
+  .pill:hover{border-color:var(--accent);}
+  .pill.active{background:var(--accent); border-color:var(--accent); color:#0a0d14;}
+
+  /* ===== WEAPON CARDS ===== */
+  .grid-weapons{display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:18px;}
+  .wcard{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px;
+    position:relative; overflow:hidden; transition:transform .15s, border-color .15s;
+  }
+  .wcard:hover{transform:translateY(-3px); border-color:var(--rare);}
+  .wcard::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:3px;
+    background:var(--rare);
+  }
+  .wcard-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:10px;}
+  .wcard-name{font-family:'Rajdhani',sans-serif; font-weight:700; font-size:20px; letter-spacing:0.02em;}
+  .wcard-type{font-size:12px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.05em; margin-top:2px;}
+  .tier-badge{
+    font-family:'JetBrains Mono',monospace; font-weight:700; font-size:13px;
+    width:28px; height:28px; border-radius:6px; display:flex; align-items:center; justify-content:center;
+    background:var(--panel-2); border:1px solid var(--line); flex-shrink:0;
+  }
+  .tier-S{color:var(--rare-mythic); border-color:var(--rare-mythic);}
+  .tier-A{color:var(--rare-epic); border-color:var(--rare-epic);}
+  .tier-B{color:var(--rare-rare); border-color:var(--rare-rare);}
+  .tier-C{color:var(--rare-common); border-color:var(--rare-common);}
+  .wcard-desc{font-size:13.5px; color:var(--text-dim); margin-bottom:16px; min-height:40px;}
+  .statrow{display:grid; grid-template-columns:70px 1fr 26px; align-items:center; gap:8px; margin-bottom:7px;}
+  .statrow .slabel{font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.05em; font-family:'JetBrains Mono',monospace;}
+  .segbar{display:flex; gap:3px;}
+  .segbar span{height:8px; flex:1; border-radius:2px; background:var(--panel-2); border:1px solid var(--line);}
+  .segbar span.on{background:var(--rare); border-color:var(--rare);}
+  .statrow .sval{font-size:11px; color:var(--text-dim); font-family:'JetBrains Mono',monospace; text-align:right;}
+  .wcard-note{
+    margin-top:14px; padding-top:12px; border-top:1px solid var(--line);
+    font-size:12px; color:var(--accent-2); display:flex; gap:6px; align-items:flex-start;
+  }
+
+  /* ===== SPRITE CARDS ===== */
+  .grid-sprites{display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:18px;}
+  .scard{
+    background:var(--panel); border:1px solid var(--rare); border-radius:10px; padding:20px;
+    box-shadow:0 0 0 0 var(--rare); transition:box-shadow .2s;
+  }
+  .scard:hover{box-shadow:0 0 24px -6px var(--rare);}
+  .scard-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;}
+  .scard-name{font-family:'Rajdhani',sans-serif; font-weight:700; font-size:19px;}
+  .rarity-tag{
+    font-family:'JetBrains Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.05em;
+    padding:3px 9px; border-radius:20px; background:color-mix(in srgb, var(--rare) 18%, transparent);
+    color:var(--rare); border:1px solid var(--rare);
+  }
+  .scard-ability{font-size:13.5px; color:var(--text-dim); margin-bottom:14px; min-height:52px;}
+  .variant-row{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;}
+  .variant-chip{
+    font-size:10.5px; font-family:'JetBrains Mono',monospace; padding:3px 8px; border-radius:5px;
+    background:var(--panel-2); border:1px solid var(--line); color:var(--text-dim);
+  }
+  .scard-meta{display:flex; justify-content:space-between; font-size:11px; color:var(--text-dim); font-family:'JetBrains Mono',monospace; border-top:1px solid var(--line); padding-top:10px;}
+  .scard-meta b{color:var(--text);}
+
+  /* ===== BATTLE PASS ===== */
+  .bp-track{position:relative; padding-left:26px;}
+  .bp-track::before{content:''; position:absolute; left:6px; top:6px; bottom:6px; width:2px; background:linear-gradient(180deg,var(--accent),var(--accent-2));}
+  .bp-item{position:relative; padding:0 0 30px 20px; border-left:none;}
+  .bp-item::before{
+    content:''; position:absolute; left:-26px; top:4px; width:14px; height:14px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--accent-2);
+  }
+  .bp-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px 22px;
+    display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap;
+  }
+  .bp-left{flex:1; min-width:220px;}
+  .bp-level{
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent-2); letter-spacing:0.05em; margin-bottom:5px;
+  }
+  .bp-name{font-family:'Rajdhani',sans-serif; font-weight:700; font-size:20px;}
+  .bp-desc{font-size:13.5px; color:var(--text-dim); margin-top:4px; max-width:520px;}
+  .bp-bonus{
+    font-size:11.5px; background:rgba(242,210,48,0.1); color:var(--rare-mythic); border:1px solid rgba(242,210,48,0.35);
+    padding:5px 12px; border-radius:20px; white-space:nowrap; font-family:'JetBrains Mono',monospace;
+  }
+
+  /* ===== SCOPE NOTE ===== */
+  .scope-note{
+    background:var(--panel); border:1px dashed var(--line); border-radius:10px; padding:22px 24px; margin-top:36px;
+    font-size:13.5px; color:var(--text-dim);
+  }
+  .scope-note b{color:var(--text);}
+
+  footer{
+    border-top:1px solid var(--line); margin-top:40px; padding:36px 24px;
+    text-align:center; color:var(--text-dim); font-size:13px;
+  }
+  footer a{color:var(--accent-2); text-decoration:none;}
+
+  @media (max-width:760px){
+    nav{display:none;}
+    .nav-toggle{display:block;}
+    .hero{padding:44px 20px 30px;}
+    section.block{padding:44px 20px;}
+    .hero-stat{padding-right:14px; margin-right:14px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-mark">R</div>
+      <div class="brand-text">RUNNERS <span>INTEL</span></div>
+    </div>
+    <nav>
+      <a href="#weapons">Weapons</a>
+      <a href="#sprites">Sprites</a>
+      <a href="#battlepass">Battle Pass</a>
+    </nav>
+    <div class="season-chip">CH.7 · S3 — RUNNERS</div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-eyebrow"><span class="dot"></span> BATTLE ROYALE ONLY — NO ZERO BUILD, NO REBOOT, NO CREATIVE</div>
+  <h1>Drop in<br>informed.</h1>
+  <p class="hero-sub">A reference for <strong>Fortnite Battle Royale</strong> — current-season weapon loadouts, the new <strong>Sprite</strong> companion system, and every Battle Pass outfit, all in one place. Currently tracking <strong>Chapter 7, Season 3: Runners</strong> (June 6 – Aug 19, 2026).</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">10</div><div class="lbl">Weapons Tracked</div></div>
+    <div class="hero-stat"><div class="num">11</div><div class="lbl">Sprites, 4 Rarities</div></div>
+    <div class="hero-stat"><div class="num">8</div><div class="lbl">Battle Pass Outfits</div></div>
+    <div class="hero-stat"><div class="num">75</div><div class="lbl">Days in Season</div></div>
+  </div>
+</div>
+
+<!-- ===================== WEAPONS ===================== -->
+<section class="block" id="weapons">
+  <div class="section-head">
+    <div>
+      <div class="section-tag">// LOADOUT DATA</div>
+      <h2>Weapons</h2>
+    </div>
+  </div>
+  <p class="section-desc">Every weapon currently live in Battle Royale's Season 3 loot pool — new Runners-season additions plus the returning core arsenal. Tier ratings reflect the current balance patch. Stat bars are relative comparisons within this list, not raw datamined values, except where an exact figure is confirmed.</p>
+
+  <div class="pillbar" id="weaponFilters">
+    <button class="pill active" data-filter="all">All</button>
+    <button class="pill" data-filter="New">New This Season</button>
+    <button class="pill" data-filter="Shotgun">Shotguns</button>
+    <button class="pill" data-filter="Assault Rifle">Assault Rifles</button>
+    <button class="pill" data-filter="Pistol">Pistols</button>
+    <button class="pill" data-filter="SMG">SMG</button>
+    <button class="pill" data-filter="Sniper">Sniper</button>
+  </div>
+
+  <div class="grid-weapons" id="weaponGrid"></div>
+
+  <div class="scope-note">
+    <b>Balance note:</b> the Chaos Exploder Rifle was hit with a major hotfix after launch (explosion damage roughly halved, blast radius and headshot multiplier reduced, recoil recovery slowed), while the Lancehead Pistol, Striker Pump, and Extending Focus Shotgun all received buffs in the same patch. Ratings below reflect the post-hotfix state.
+  </div>
+</section>
+
+<!-- ===================== SPRITES ===================== -->
+<section class="block" id="sprites">
+  <div class="section-head">
+    <div>
+      <div class="section-tag">// COMPANION SYSTEM</div>
+      <h2>Sprites</h2>
+    </div>
+  </div>
+  <p class="section-desc">Sprites are Season 3's headline mechanic: collectible companion creatures that float on your back and grant a passive ability for the match. Find one, carry it to an extraction point, and survive the extraction timer to bank it permanently — Sprite Dust earned that way lets you summon banked Sprites in future games. Each Sprite also comes in up to four cosmetic variants (Base, Gold, Gummy, Galaxy) that keep the same ability.</p>
+
+  <div class="pillbar" id="spriteFilters">
+    <button class="pill active" data-filter="all">All</button>
+    <button class="pill" data-filter="Rare">Rare</button>
+    <button class="pill" data-filter="Epic">Epic</button>
+    <button class="pill" data-filter="Legendary">Legendary</button>
+    <button class="pill" data-filter="Mythic">Mythic</button>
+  </div>
+
+  <div class="grid-sprites" id="spriteGrid"></div>
+
+  <div class="scope-note">
+    <b>Still expanding:</b> Epic has been adding new Sprites and variants roughly every week since launch (a batch of five — Fishy, Aura, Striker, Boss, and Grim — arrived June 25). This list covers the season's original lineup at launch; drop rates and abilities can shift with hotfixes.
+  </div>
+</section>
+
+<!-- ===================== BATTLE PASS ===================== -->
+<section class="block" id="battlepass">
+  <div class="section-head">
+    <div>
+      <div class="section-tag">// SEASON 3 — RUNNERS</div>
+      <h2>Battle Pass</h2>
+    </div>
+  </div>
+  <p class="section-desc">The Runners Battle Pass costs 800 V-Bucks and runs eight main outfits across roughly 100 reward tiers, gated by Season Level (each level needs 80,000 Season XP). Progression this season is more linear than usual — you generally unlock one or two sets per tier rather than freely picking your order.</p>
+
+  <div class="bp-track" id="bpTrack"></div>
+</section>
+
+<footer>
+  Reference data for Fortnite Chapter 7, Season 3: Runners (June 6 – Aug 19, 2026), Battle Royale mode only. Fortnite is a trademark of Epic Games, Inc. This is an unofficial, fan-made reference and is not affiliated with or endorsed by Epic Games.
+</footer>
+
+<script>
+const RARITY = {
+  Rare:      '--rare-rare',
+  Epic:      '--rare-epic',
+  Legendary: '--rare-legendary',
+  Mythic:    '--rare-mythic',
+  Common:    '--rare-common',
+};
+
+// ---------------- WEAPONS ----------------
+// stats rated 1-5 relative to this list's weapon pool.
+const weapons = [
+  {
+    name:"Chaos Exploder Rifle", type:"Assault Rifle", tier:"A", isNew:true,
+    desc:"Dark Voyager's heavy AR — fires explosive cubes for impact + splash damage. Post-hotfix, still shreds builds and punishes grouped enemies.",
+    stats:{damage:4, firerate:3, mag:4, range:3, mobility:2},
+    note:"Confirmed hotfix: explosion player dmg 12→6, build dmg 20→10, blast radius 1.8m→1.5m, headshot x1.6→x1.3.",
+    rarity:"Epic"
+  },
+  {
+    name:"Surgical Burst Rifle", type:"Assault Rifle", tier:"A", isNew:true,
+    desc:"Modernized burst AR — three-round bursts, low recoil, minimal damage falloff at range. The only AR most players still build around this season.",
+    stats:{damage:4, firerate:3, mag:3, range:5, mobility:3},
+    rarity:"Rare"
+  },
+  {
+    name:"Lancehead Pistol", type:"Pistol", tier:"B", isNew:true,
+    desc:"John Wick's 21-round sidearm. Throw the ejected magazine at a nearby enemy on reload for bonus damage. Buffed hard after launch.",
+    stats:{damage:3, firerate:4, mag:5, range:3, mobility:4},
+    note:"Post-hotfix: ADS speed +25%, base damage +1–2, headshot multiplier 1.3x→1.35x, long-range damage up ~30%.",
+    rarity:"Legendary"
+  },
+  {
+    name:"Extending Focus Shotgun", type:"Shotgun", tier:"B", isNew:true,
+    desc:"Long-range shotgun that fires a tightening 3-round volley as its barrel extends — built for players who want shotgun pressure past normal range.",
+    stats:{damage:4, firerate:2, mag:2, range:4, mobility:2},
+    note:"Buffed for faster reload (~15% quicker) in the season's first balance patch.",
+    rarity:"Epic"
+  },
+  {
+    name:"Chaos Reloader Shotgun", type:"Shotgun", tier:"S", isNew:false,
+    desc:"Single-shot-in-chamber shotgun that auto-reloads while holstered. Highest DPS of any shotgun this season, but weak effective range.",
+    stats:{damage:5, firerate:3, mag:1, range:1, mobility:3},
+    note:"Best in the final circle or tight indoor fights — swap weapons to let it self-reload, then rotate back.",
+    rarity:"Legendary"
+  },
+  {
+    name:"Striker Pump Shotgun", type:"Shotgun", tier:"S", isNew:false,
+    desc:"Hybrid pump: fast and punishing from the hip like a classic pump, surprisingly strong mid-range when aiming down sights.",
+    stats:{damage:5, firerate:2, mag:2, range:3, mobility:3},
+    note:"Equip speed buffed ~13% in the first balance patch.",
+    rarity:"Epic"
+  },
+  {
+    name:"Maven Auto Shotgun", type:"Shotgun", tier:"B", isNew:false,
+    desc:"Fully-automatic shotgun for players who want to hold the trigger instead of pumping between shots — trades per-shot power for rate of fire.",
+    stats:{damage:3, firerate:5, mag:3, range:2, mobility:3},
+    rarity:"Rare"
+  },
+  {
+    name:"Stinger SMG", type:"SMG", tier:"A", isNew:false,
+    desc:"Fast-firing mid-range SMG. SMGs as a class received a significant buff this season, making this a strong pairing with any shotgun.",
+    stats:{damage:2, firerate:5, mag:4, range:2, mobility:5},
+    rarity:"Rare"
+  },
+  {
+    name:"Ranger Pistol", type:"Pistol", tier:"C", isNew:false,
+    desc:"Reliable off-spawn sidearm. Not a season standout, but a fine early-game filler before better loot appears.",
+    stats:{damage:2, firerate:3, mag:3, range:2, mobility:4},
+    rarity:"Common"
+  },
+  {
+    name:"Hunting Rifle", type:"Sniper", tier:"B", isNew:false,
+    desc:"Bolt-action long-range option — the pick when the other two loadout slots can't answer a fight at distance.",
+    stats:{damage:5, firerate:1, mag:1, range:5, mobility:2},
+    rarity:"Rare"
+  },
+];
+
+function statBar(val){
+  let segs='';
+  for(let i=1;i<=5;i++){ segs += `<span class="${i<=val?'on':''}"></span>`; }
+  return segs;
+}
+
+function renderWeapons(filter){
+  const grid = document.getElementById('weaponGrid');
+  grid.innerHTML='';
+  weapons
+    .filter(w => filter==='all' || (filter==='New' ? w.isNew : w.type===filter))
+    .forEach(w=>{
+      const rareVar = RARITY[w.rarity] || '--rare-rare';
+      const card = document.createElement('div');
+      card.className='wcard';
+      card.style.setProperty('--rare', `var(${rareVar})`);
+      card.innerHTML = `
+        <div class="wcard-top">
+          <div>
+            <div class="wcard-name">${w.name}${w.isNew?' <span style="color:var(--accent-2); font-size:11px; font-family:\'JetBrains Mono\',monospace; vertical-align:middle;">NEW</span>':''}</div>
+            <div class="wcard-type">${w.type} · ${w.rarity}</div>
+          </div>
+          <div class="tier-badge tier-${w.tier}">${w.tier}</div>
+        </div>
+        <div class="wcard-desc">${w.desc}</div>
+        <div class="statrow"><span class="slabel">DMG</span><div class="segbar">${statBar(w.stats.damage)}</div><span class="sval">${w.stats.damage}/5</span></div>
+        <div class="statrow"><span class="slabel">RATE</span><div class="segbar">${statBar(w.stats.firerate)}</div><span class="sval">${w.stats.firerate}/5</span></div>
+        <div class="statrow"><span class="slabel">MAG</span><div class="segbar">${statBar(w.stats.mag)}</div><span class="sval">${w.stats.mag}/5</span></div>
+        <div class="statrow"><span class="slabel">RANGE</span><div class="segbar">${statBar(w.stats.range)}</div><span class="sval">${w.stats.range}/5</span></div>
+        <div class="statrow"><span class="slabel">MOBIL.</span><div class="segbar">${statBar(w.stats.mobility)}</div><span class="sval">${w.stats.mobility}/5</span></div>
+        ${w.note ? `<div class="wcard-note">▸ ${w.note}</div>` : ''}
+      `;
+      grid.appendChild(card);
+    });
+}
+
+document.getElementById('weaponFilters').addEventListener('click', e=>{
+  if(e.target.tagName!=='BUTTON') return;
+  document.querySelectorAll('#weaponFilters .pill').forEach(p=>p.classList.remove('active'));
+  e.target.classList.add('active');
+  renderWeapons(e.target.dataset.filter);
+});
+renderWeapons('all');
+
+// ---------------- SPRITES ----------------
+const sprites = [
+  { name:"Earth", rarity:"Rare", ability:"Chance to find additional rare items when opening chests.", variants:["Base","Gold","Gummy","Galaxy"], cost:"100 Dust (base)", note:"Starter — returning from Chapter 6" },
+  { name:"Fire", rarity:"Rare", ability:"Creates a fiery burst around you when you deal enough damage to an enemy.", variants:["Base","Gold","Gummy","Galaxy"], cost:"100 Dust (base)", note:"Starter" },
+  { name:"Water", rarity:"Rare", ability:"Replenishes shield while standing in water, for you and your nearby squad.", variants:["Base","Gold","Gummy","Galaxy"], cost:"100 Dust (base)", note:"Starter — returning from Chapter 6, reworked effect" },
+  { name:"Duck", rarity:"Epic", ability:"Emoting or Jamming replenishes your shield.", variants:["Base","Gold","Gummy","Galaxy"], cost:"~1,000+ Dust", note:"Situational — needs you to stop moving" },
+  { name:"Ghost", rarity:"Epic", ability:"Grants a temporary cloak effect the moment you reload.", variants:["Base","Gold","Gummy","Galaxy"], cost:"~1,000+ Dust", note:"Strong repositioning tool between fights" },
+  { name:"Demon", rarity:"Epic", ability:"Siphons health and shields from opponents you eliminate.", variants:["Base","Gold","Gummy","Galaxy"], cost:"~1,000+ Dust", note:"Best pick for aggressive, fight-heavy playstyles" },
+  { name:"King", rarity:"Epic", ability:"Increases your Pickaxe damage.", variants:["Base","Gold","Gummy","Galaxy"], cost:"~1,000+ Dust", note:"Niche — rarely combat-relevant" },
+  { name:"Dream", rarity:"Legendary", ability:"Grants a random item at each level; explodes into legendary loot once maxed.", variants:["Base","Gold","Gummy","Galaxy"], cost:"~3,000+ Dust" },
+  { name:"Punk", rarity:"Legendary", ability:"Combat-oriented passive tied to aggressive, close-range play (full effect detailed in-game).", variants:["Base","Gold","Gummy","Galaxy"], cost:"~3,000+ Dust" },
+  { name:"Zero Point", rarity:"Mythic", ability:"Spawns a small Shield Bubble around you when you use a self-healing item.", variants:["Base","Gold","Gummy","Galaxy"], cost:"7,500 Dust", note:"Pairs perfectly with heal-heavy playstyles; Galaxy variant is the season's hardest pull" },
+  { name:"TheBurntPeanut", rarity:"Mythic", ability:"Collab Sprite tied to loot-focused play — strong pick for players prioritizing chest routes.", variants:["Base only"], cost:"7,500 Dust", note:"The one Mythic without extra cosmetic variants" },
+];
+
+function renderSprites(filter){
+  const grid = document.getElementById('spriteGrid');
+  grid.innerHTML='';
+  sprites
+    .filter(s=> filter==='all' || s.rarity===filter)
+    .forEach(s=>{
+      const rareVar = RARITY[s.rarity] || '--rare-rare';
+      const card = document.createElement('div');
+      card.className='scard';
+      card.style.setProperty('--rare', `var(${rareVar})`);
+      card.innerHTML = `
+        <div class="scard-head">
+          <div class="scard-name">${s.name}</div>
+          <div class="rarity-tag">${s.rarity}</div>
+        </div>
+        <div class="scard-ability">${s.ability}</div>
+        <div class="variant-row">${s.variants.map(v=>`<span class="variant-chip">${v}</span>`).join('')}</div>
+        <div class="scard-meta"><span>Summon cost</span><b>${s.cost}</b></div>
+        ${s.note ? `<div style="margin-top:10px; font-size:12px; color:var(--text-dim);">▸ ${s.note}</div>` : ''}
+      `;
+      grid.appendChild(card);
+    });
+}
+document.getElementById('spriteFilters').addEventListener('click', e=>{
+  if(e.target.tagName!=='BUTTON') return;
+  document.querySelectorAll('#spriteFilters .pill').forEach(p=>p.classList.remove('active'));
+  e.target.classList.add('active');
+  renderSprites(e.target.dataset.filter);
+});
+renderSprites('all');
+
+// ---------------- BATTLE PASS ----------------
+const battlepass = [
+  { level:"Unlocks at purchase", name:"The Guardian", desc:"Build-your-own mech-style outfit — the pass's instant-unlock headliner, themed around the Sprite storyline.", bonus:null },
+  { level:"Level 10+", name:"Voidblade", desc:"Armored Cerberus-inspired set with a heavy, tactical redesign.", bonus:null },
+  { level:"Level 10+", name:"Cluster", desc:"Ninja-inspired Hope variant with an orange-and-black colorway and katana.", bonus:null },
+  { level:"Level 35 or 45", name:"Heatwave PJ", desc:"Summer/DJ-themed remix of PJ, built around a sound-and-radio motif. Closes with the Nightlife PJ style.", bonus:null },
+  { level:"Level 35 or 45", name:"Wolfe", desc:"Mercenary outfit in a metal wolf helmet. The only one of the eight sets with no bonus page beyond its Tactical style.", bonus:null },
+  { level:"Level 60 or 70", name:"Dylan", desc:"Fur jacket and heels look, with the season's most elaborate bonus-page content.", bonus:"Gold Huntress Dylan — free if the pass is bought by June 13" },
+  { level:"Level 60 or 70", name:"Vanguard Slone", desc:"Doctor Slone's return in a sleek bodysuit with a holographic cloak, tied to the season's main storyline.", bonus:null },
+  { level:"Level 85", name:"John Wick — Pen & Ink", desc:"Cel-shaded, comic-ink art style built specifically for Runners, distinct from his Item Shop outfit. Comes with a Dog (Pen & Ink) Sidekick, rescued from a fixed map location.", bonus:"Third John Wick style unlocks July 30" },
+];
+
+const track = document.getElementById('bpTrack');
+battlepass.forEach(b=>{
+  const item = document.createElement('div');
+  item.className='bp-item';
+  item.innerHTML = `
+    <div class="bp-card">
+      <div class="bp-left">
+        <div class="bp-level">${b.level}</div>
+        <div class="bp-name">${b.name}</div>
+        <div class="bp-desc">${b.desc}</div>
+      </div>
+      ${b.bonus ? `<div class="bp-bonus">★ ${b.bonus}</div>` : ''}
+    </div>
+  `;
+  track.appendChild(item);
+});
+</script>
+</body>
+</html>
